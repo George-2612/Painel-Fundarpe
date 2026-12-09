@@ -19,6 +19,7 @@ interface ItemBase {
   'Nome da Atração': string;
   Ciclo: string;
   'Nome do Evento': string;
+  'Tipo Apresentação': string;
   Municipio: string;
   Data: string;
   Credor: string;
@@ -98,7 +99,8 @@ export default function App() {
     
     const data = extrairValorFlexivel(raw, ['Data', 'Data Evento', 'Data Apresentação', 'Data da Apresentacao', 'Data Apresentacao']);
     const ciclo = extrairValorFlexivel(raw, ['Ciclo', 'Ciclo Evento', 'Tipo Evento', 'Evento']);
-    const nomeEvento = extrairValorFlexivel(raw, ['Nome do Evento', 'Evento', 'Nome Evento', 'Ciclo', 'Nome do Ev']);
+    const nomeEvento = extrairValorFlexivel(raw, ['Nome do Evento', 'Nome Evento', 'Nome do Ev']);
+    const tipoApresentacao = extrairValorFlexivel(raw, ['Tipo Apresentação', 'Tipo de Apresentação', 'Tipo Apresentacao']);
     const doc = extrairValorFlexivel(raw, ['CPF/CNPJ', 'CPF', 'CNPJ', 'Documento']);
     
     const valor = extrairValorFlexivel(raw, ['Valor pós glosa', 'Valor pos glosa', 'Valor', 'Valor Cachê', 'Valor Cache', 'Cache', 'Valor Total', 'Valor Bruto']);
@@ -119,6 +121,7 @@ export default function App() {
       'Nome da Atração': atraca,
       Ciclo: ciclo,
       'Nome do Evento': nomeEvento,
+      'Tipo Apresentação': tipoApresentacao,
       Municipio: municipio,
       Data: data,
       Credor: credor,
@@ -294,6 +297,8 @@ export default function App() {
         (item.Credor && item.Credor.toLowerCase().includes(termo)) ||
         (item['CPF/CNPJ'] && String(item['CPF/CNPJ']).toLowerCase().includes(termo)) ||
         (item['Nome da Atração'] && item['Nome da Atração'].toLowerCase().includes(termo)) ||
+        (item['Nome do Evento'] && item['Nome do Evento'].toLowerCase().includes(termo)) ||
+        (item['Tipo Apresentação'] && item['Tipo Apresentação'].toLowerCase().includes(termo)) ||
         (item['Protocolo SEI'] && item['Protocolo SEI'].toLowerCase().includes(termo)) ||
         (item['Nº Empenho'] && item['Nº Empenho'].toLowerCase().includes(termo)) ||
         (item.Municipio && item.Municipio.toLowerCase().includes(termo));
@@ -396,7 +401,7 @@ export default function App() {
               <Search className="w-3.5 h-3.5 text-sky-300 absolute left-3 top-2.5" />
               <input
                 type="text"
-                placeholder="Buscar atração, credor, SEI..."
+                placeholder="Buscar atração, evento, tipo, credor, SEI..."
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
                 className="w-full bg-[#001e42] border border-[#00408a] text-white pl-8 pr-3 py-1.5 rounded-lg text-xs font-medium placeholder-blue-200/60 focus:outline-none focus:border-sky-400"
@@ -574,13 +579,15 @@ export default function App() {
             ) : dadosFiltrados.length === 0 ? (
               <div className="text-center py-12 text-slate-500 font-medium text-xs">Nenhum registro encontrado para os filtros selecionados.</div>
             ) : (
-              <table className="w-full text-left text-xs border-collapse min-w-[800px]">
+              <table className="w-full text-left text-xs border-collapse min-w-[1200px]">
                 <thead className="bg-[#002F67] text-white uppercase text-[10px] sm:text-[11px]">
                   <tr>
                     <th className="p-3 font-bold">ANO</th>
                     <th className="p-3 font-bold">SEI / Empenho</th>
                     <th className="p-3 font-bold min-w-[160px]">Atração</th>
+                    <th className="p-3 font-bold min-w-[160px]">Tipo de Apresentação</th>
                     <th className="p-3 font-bold min-w-[160px]">Credor</th>
+                    <th className="p-3 font-bold min-w-[200px]">Nome do Evento</th>
                     <th className="p-3 font-bold">Município</th>
                     <th className="p-3 font-bold">Data Evento</th>
                     <th className="p-3 font-bold min-w-[190px]">Situação do pagamento</th>
@@ -603,7 +610,13 @@ export default function App() {
                           <div className="font-mono text-[10px] text-slate-500">{item['Nº Empenho']}</div>
                         </td>
                         <td className="p-3 font-bold text-slate-900">{item['Nome da Atração']}</td>
+                        <td className="p-3 text-slate-700" title={item['Tipo Apresentação']}>
+                          {item['Tipo Apresentação'] || '—'}
+                        </td>
                         <td className="p-3 text-slate-600 max-w-[180px] truncate" title={item.Credor}>{item.Credor}</td>
+                        <td className="p-3 text-slate-700 max-w-[280px]" title={item['Nome do Evento']}>
+                          {item['Nome do Evento'] || '—'}
+                        </td>
                         <td className="p-3 font-semibold text-amber-700">{item.Municipio}</td>
                         <td className="p-3 font-medium whitespace-nowrap text-slate-700">{dataEventoFormatada}</td>
                         
